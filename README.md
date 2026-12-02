@@ -3,7 +3,7 @@
 ## 📌 Links de Entrega do Projeto
 
 - **Repositório GitHub:** https://github.com/cascanio/agente-ia-cs
-- **Vídeo de Apresentação (Google Drive - até 5 min):** 
+- **Vídeo de Apresentação (Google Drive - até 5 min):** https://drive.google.com/file/d/11NQOuz8ffpbSa2uBEHS6KDQfzcOktDq6/view?usp=sharing
 
 > **Nota para os Avaliadores:** Caso o repositório esteja configurado como Privado, os usuários pedagógicos `fiesc-junior-prado` e `lab365-operacao` foram adicionados como colaboradores. O vídeo está configurado com acesso público em modo leitor.
 
