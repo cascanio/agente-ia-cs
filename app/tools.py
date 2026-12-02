@@ -15,8 +15,10 @@ class IncluirCreditosSchema(BaseModel):
     quantidade: int = Field(
         description="Quantidade de créditos extras (máximo 3000)",
         gt=0,
-        le=3000
-    )
+        le=3000)
+    motivo: str = Field(description="Motivo ou justificativa obrigatória para a inclusão dos créditos")
+    
+    
 
 @tool(args_schema=BuscarEmpresaSchema)
 def buscar_empresa(nome: str) -> str:
@@ -48,14 +50,14 @@ def consultar_assinatura(empresa_id: str) -> str:
         return f"Falha de conexão com a API SaaS: {str(e)}"
 
 @tool(args_schema=IncluirCreditosSchema)
-def incluir_creditos(assinatura_id: str, quantidade: int) -> str:
+def incluir_creditos(assinatura_id: str, quantidade: int, motivo: str) -> str:
     """Inclui créditos extras na assinatura ativa (POST /assinaturas/{id}/creditos). Limite máximo de 3000."""
     if quantidade > 3000 or quantidade <= 0:
         return "Operação recusada: A quantidade de créditos deve ser maior que 0 e de no máximo 3.000 créditos por operação."
 
     try:
         with httpx.Client(base_url=SAAS_API_BASE_URL, timeout=10.0) as client:
-            response = client.post(f"/assinaturas/{assinatura_id}/creditos", json={"quantidade": quantidade})
+            response = client.post(f"/assinaturas/{assinatura_id}/creditos", json={"quantidade": quantidade, "motivo": motivo})
             if response.status_code in [200, 201]:
                 return f"Sucesso: {quantidade} créditos incluídos com sucesso! Resposta: {response.json()}"
             return f"Erro ao incluir créditos ({response.status_code}): {response.text}"

@@ -24,7 +24,7 @@ def executar_agente(payload: RequestPayload):
         }
         
         # Execução com limite explícito de recursão (recursion_limit)
-        result = app_graph.invoke(inputs, config={"recursion_limit": 10})
+        result = app_graph.invoke(inputs, config={"recursion_limit": 25})
         ultima_mensagem = result["messages"][-1].content
         
         return ResponsePayload(parecer=ultima_mensagem)
